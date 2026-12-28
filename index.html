@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky Tiwari | Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* 1. Fancy Dark Background with Subtle Top Glow */
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #050507;
+      background-image:
+      color: #f8fafc;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* 2. Header & Menu */
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header a.logo {
+      text-decoration: none;
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #94a3b8;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+    /* 2. Sticky Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      background: rgba(5, 5, 7, 0.82); /* Royal Black semi-transparent */
+      backdrop-filter: blur(12px);       /* Glass blur effect */
+      border-bottom: 1px solid #1e1e26;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Menu par click karne par heading navbar ke peeche na chhupe */
+    .hero, .section {
+      scroll-margin-top: 90px;
+    }
+
+    /* 3. Hero Section: Text Left, Photo Right */
+    .hero {
+      max-width: 960px;
+      margin: 56px auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 2.7rem;
+      line-height: 1.18;
+      margin: 14px 0 10px;
+      color: #ffffff;
+    }
+
+    h2.role {
+      font-size: 1.2rem;
+      color: #a5b4fc;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .hero-text p.bio {
+      max-width: 560px;
+      color: #94a3b8;
+      margin-bottom: 26px;
+    }
+
+    /* 4. Glowing Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .actions a {
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      background-color: #111827;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .actions a:first-child {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .actions a:hover {
+      transform: translateY(-2px);
+      border-color: #6366f1;
+    }
+
+    /* 5. Right-Side Profile Photo with Neon Glow */
+    .profile-pic {
+      width: 240px;
+      height: 240px;
+      margin-left: auto;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #6366f1;
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.45);
+      flex-shrink: 0;
+    }
+
+    /* 6. Common Section Styling */
+    .section {
+      max-width: 960px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    /* 7. Dark Project Cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #6366f1;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-card h3 {
+      font-size: 1.1rem;
+      color: #f8fafc;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: #94a3b8;
+      flex-grow: 1;
+    }
+
+    .tech-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #818cf8;
+    }
+
+    .project-card a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .project-card a:hover {
+      color: #818cf8;
+    }
+
+    /* 8. Skills Cards & Pills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.05rem;
+      color: #f8fafc;
+      margin-bottom: 14px;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #c7d2fe;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    /* 9. Education & Experience Timeline */
+    .timeline {
+      border-left: 2px solid #312e81;
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #6366f1;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.8);
+    }
+
+    .timeline-date {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.08rem;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+
+    .timeline-org {
+      font-size: 0.9rem;
+      color: #818cf8;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* 10. Contact Box & Footer */
+    .contact-box {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.95), rgba(30, 27, 75, 0.45));
+      border: 1px solid #312e81;
+      border-radius: 20px;
+      padding: 44px 24px;
+    }
+
+    .contact-box p {
+      color: #94a3b8;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid #1e293b;
+      color: #64748b;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-time span {
+      color: #fbbf24;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+      
+    }
+    /* Logo + SVG ek line mein */
+    header a.logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+    }
+
+    /* Alag Golden Connect Button */
+    .btn-connect {
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #050507;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-connect:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(251, 191, 36, 0.5);
+    }/* Logo + SVG ek line mein */
+    header a.logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+    }
+      
+    /* Alag Golden Connect Button */
+    .btn-connect {
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #050507;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-connect:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(251, 191, 36, 0.5);
+    }
+    /* Multi-Language Preloader Curtain */
+    #preloader {
+      position: fixed;
+      inset:0;
+      z-index: 9999;
+      background-color: #050507; /* Royal Black */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    #preloader.hide {
+      transform: translateY(-100%); /* Upar ki taraf smoothly slide hoga */
+    }
+
+    #greeting {
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      font-weight: 700;
+      color: #fbbf24; /* Royal Gold */
+    }
+    /* Certificates Grid & Cards */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .cert-card {
+      background: #0d0d12;
+      border: 1px solid #22222a;
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      border-color: #fbbf24;
+    }
+
+    .cert-badge {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fcd34d;
+      background: rgba(251, 191, 36, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .cert-card h3 {
+      font-size: 1.05rem;
+      color: #f8fafc;
+    }
+
+    .cert-meta {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      flex-grow: 1;
+    }
+
+    .cert-link {
+      align-self: flex-start;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fbbf24;
+      text-decoration: none;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .cert-link:hover {
+      background: rgba(251, 191, 36, 0.14);
+    }
+    /* Mobile Responsive */
+    .brand-logo {
+      height: 62px;
+      width: 62px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    header {
+      padding: 12px 20px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        padding: 10px 4%;
+        gap: 8px;
+      }
+
+      header a.logo {
+        font-size: 0.78rem;
+        gap: 5px;
+      }
+
+      .brand-logo {
+        height: 36px;
+        width: 36px;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .theme-btn,
+      .btn-connect {
+        padding: 5px 9px;
+        font-size: 0.72rem;
+        white-space: nowrap;
+      }
+
+      nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 14px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        scrollbar-width: none;
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      nav a {
+        white-space: nowrap;
+        font-size: 0.85rem;
+      }
+
+      body.light-mode nav {
+        border-top-color: rgba(0, 0, 0, 0.08);
+      }
+
+      .home-screen, .hero, .section {
+        scroll-margin-top: 115px;
+      }
+
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .profile-pic {
+        margin: 0 auto;
+        width: 190px;
+        height: 190px;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+    }
+    /* Dedicated Full-Screen Home Page */
+    .home-screen {
+      min-height: calc(100vh - 85px);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .home-logo {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.35));
+      margin-bottom: 6px;
+    }
+
+    .home-tagline {
+      color: #fbbf24;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .home-title {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .home-desc {
+      max-width: 540px;
+      color: #94a3b8;
+      font-size: 1.02rem;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .home-logo {
+        width: 120px;
+        height: 120px;
+      }
+    }
+   /* Smooth Logo Rotation Animation */
+    @keyframes spinLogo {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .home-logo {
+      animation: spinLogo 7s linear infinite; /* 14s mein 1 poora chakkar */
+    }
+
+    /* Mouse le jaane par rotation pause hoga */
+    .home-logo:hover {
+      animation-play-state: paused;
+    }
+    /* True Full-Screen Laptop Width (Edge-to-Edge) */
+    .home-screen, .hero, .section, header, footer {
+      max-width: 100%;
+      width: 100%;
+      padding-left: 5%;
+      padding-right: 5%;
+    }
+    /* Home Quick Icon Buttons */
+    .home-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 92px;
+      padding: 12px 8px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: #cbd5e1;
+      background: #0d0d12;
+      border: 1px solid #22222a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .icon-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-3px);
+      color: #fbbf24;
+      border-color: #fbbf24;
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.22);
+    }
+    /* Theme Toggle Button */
+    .theme-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #f8fafc;
+      background: #0d0d12;
+      border: 1px solid #27273a;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: #fbbf24;
+    }
+
+    /* Light Mode Colors (jab body par .light-mode class lagegi) */
+    body.light-mode {
+      background-color: #DCC3AA;
+      background-image:
+        radial-gradient(circle at 85% 12%, rgba(217, 119, 6, 0.10), transparent 36%),
+        radial-gradient(circle at 15% 65%, rgba(99, 102, 241, 0.08), transparent 40%);
+      color: #0f172a;
+    }
+
+    body.light-mode header {
+      background: rgba(248, 250, 252, 0.88);
+      border-bottom-color: #e2e8f0;
+    }
+
+    body.light-mode header a.logo,
+    body.light-mode .home-tagline,
+    body.light-mode .cert-link,
+    body.light-mode .footer-time span {
+      color: #b45309; /* Light background par dark royal gold (readable) */
+      text-shadow: none;
+    }
+
+    body.light-mode nav a,
+    body.light-mode .home-desc,
+    body.light-mode .hero-text p.bio,
+    body.light-mode .project-card p,
+    body.light-mode .timeline-desc,
+    body.light-mode .cert-meta,
+    body.light-mode .contact-box p {
+      color: #475569;
+    }
+
+    body.light-mode .home-title,
+    body.light-mode .hero h1,
+    body.light-mode .section-title,
+    body.light-mode .project-card h3,
+    body.light-mode .skill-card h3,
+    body.light-mode .timeline-item h3,
+    body.light-mode .cert-card h3 {
+      color: #0f172a;
+    }
+
+    body.light-mode .project-card,
+    body.light-mode .skill-card,
+    body.light-mode .timeline-item,
+    body.light-mode .cert-card,
+    body.light-mode .icon-btn,
+    body.light-mode .theme-btn,
+    body.light-mode .actions a:not(:first-child) {
+      background: #F1E2D1;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+
+    body.light-mode .contact-box {
+      background: linear-gradient(145deg, #ffffff, #eef2ff);
+      border-color: #c7d2fe;
+    }
+
+    body.light-mode .skill-pill {
+      color: #3730a3;
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    body.light-mode .badge,
+    body.light-mode .timeline-date,
+    body.light-mode .cert-badge {
+      color: #92400e;
+      background: #fef3c7;
+      border-color: #fcd34d;
+    }
+
+    body.light-mode #preloader {
+      background-color: #e5e7eb;
+    }
+
+    body.light-mode footer {
+      border-top-color: #e2e8f0;
+    }
+    /* Footer Back to Top Button */
+    .back-to-top {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fbbf24;
+      background: #0d0d12;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .back-to-top:hover {
+      transform: translateY(-2px);
+      background: rgba(251, 191, 36, 0.14);
+      border-color: #fbbf24;
+    }
+
+    /* Light Mode Support */
+    body.light-mode .back-to-top {
+      color: #b45309;
+      background: #f4f1ea;
+      border-color: rgba(180, 83, 9, 0.4);
+    }
+
+    body.light-mode .back-to-top:hover {
+      background: rgba(180, 83, 9, 0.12);
+    }
+  </style>
+</head>
+<body>
+<!-- 1. Sticky Top Navigation with SVG Logo & Connect Button -->
+  <header>
+   <a href="#" class="logo">
+  <img src="/home/lucky/Downloads/WhatsApp Image 2026-12-15 at 1.12.19 AM.jpeg" alt="LT Logo" class="brand-logo" />
+  <span>JI TIWARI JI(अंत: अस्ति: प्रारंभ:)</span>
+</a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Education</a>
+      <a href="#certificates">Certificates</a>
+    </nav>
+
+    
+   <div class="header-actions">
+      <button id="theme-toggle" type="button" class="theme-btn" aria-label="Toggle Light/Dark Mode">☀️ Light</button>
+      <a href="#contact" class="btn-connect">Connect</a>
+    </div>
+   
+  </header>
+  <!-- Home Page / Landing Intro -->
+  <section id="home" class="home-screen">
+    <img src="/home/lucky/Downloads/WhatsApp Image 2026-12-15 at 1.12.19 AM.jpeg" alt="LT Logo" class="home-logo" />
+
+    <p class="home-tagline">अंत अस्ति प्रारंभ</p>
+
+    <h1 class="home-title">Lucky Tiwari</h1>
+
+    <p class="home-desc">
+      Aspiring Data Analyst & Machine Learning Enthusiast. Turning raw data into meaningful insights
+      and building clean, intelligent web solutions with Python, SQL, and modern web technologies.
+    </p>
+    <div class="home-icons">
+      <!-- Email -->
+      <a href="mailto:luckyims0001@gmail.com" class="icon-btn" title="Email Me" aria-label="Email Me">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-10 6L2 7"/>
+        </svg>
+        <span>Email</span>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/" target="_blank" class="icon-btn" title="GitHub" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/lucky-tiwari-884a1b3b1?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="icon-btn" title="LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-11 7H5.5v8.5H8V10Zm-1.25-4a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9ZM18.5 13.5c0-2.3-1.23-3.7-3.15-3.7-1.45 0-2.1.8-2.46 1.36V10H10.5v8.5H13v-4.7c0-1.24.23-2.44 1.77-2.44 1.51 0 1.53 1.42 1.53 2.52v4.62h2.2v-5Z"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+
+      <!-- Resume Download -->
+      <a href="resume.pdf" download="Lucky-Tiwari-Resume.pdf" class="icon-btn" title="Download Resume" aria-label="Download Resume">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+          <path d="M14 2v6h6M12 18v-6m-3 3 3 3 3-3"/>
+        </svg>
+        <span>Resume</span>
+      </a>
+
+      <!-- Certificates -->
+      <a href="#certificates" class="icon-btn" title="Certificates" aria-label="Certificates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="5"/>
+          <path d="M8.5 13 7 22l5-2.5L17 22l-1.5-9"/>
+        </svg>
+        <span>Certificates</span>
+      </a>
+    </div>
+    
+    
+  </section>
+  <!-- 1. Top Navigation -->
+
+  
+  <!-- 2. Hero / About Section -->
+  <main id="about" class="hero">
+    <div class="hero-text">
+      <span class="badge">Open to Internships</span>
+      <h1>Hi, I'm Lucky Tiwari.</h1>
+      <h2 class="role">Undergraduate Student & Aspiring Data analyst</h2>
+      <p class="bio">
+        II'm an undergraduate student building strong foundations in Data Analytics,
+        Machine Learning, and Web Development. I enjoy exploring datasets with Python
+        and SQL, uncovering patterns that drive better decisions, and turning ideas
+        into practical, user-friendly applications.
+      </p>
+
+      <div class="actions">
+        <a href="mailto:luckyims0001@gmail.com">Email Me</a>
+        <a href="https://github.com/" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/lucky-tiwari-884a1b3b1?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn</a>
+        <a href="resume.pdf" target="_blank">View Resume</a>
+        <a href="#certificates">Certificates</a>
+      </div>
+    </div>
+
+    <!-- Apni photo 'photo.jpg' naam se same folder mein rakho -->
+    <img src="/home/lucky/Downloads/WhatsApp Image 2023-05-30 at 10.15.49 PM.jpeg" alt="Lucky Tiwari" class="profile-pic" />
+  </main>
+     <!-- Multi-Language Welcome Preloader -->
+  <div id="preloader">
+    <span id="greeting">नमस्ते</span>
+  </div>
+
+  <!-- 3. Featured Projects Section -->
+  <section id="projects" class="section">
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <h3>Personal Portfolio Website</h3>
+        <p>Built my first responsive dark-theme portfolio from scratch using clean HTML5 and CSS3.</p>
+        <span class="tech-tag">HTML • CSS</span>
+        <a href="https://github.com/" target="_blank">View Code →</a>
+      </article>
+
+      <article class="project-card">
+        <h3>Student Expense Tracker</h3>
+        <p>A simple tool to track daily hostel and college expenses with monthly totals.</p>
+        <span class="tech-tag">Python • CSV</span>
+        <a href="https://github.com/" target="_blank">View Code →</a>
+      </article>
+
+      <article class="project-card">
+        <h3>To-Do & Study Planner</h3>
+        <p>Minimal task manager to organize daily assignments and exam revision topics.</p>
+        <span class="tech-tag">HTML • CSS • JS</span>
+        <a href="https://github.com/" target="_blank">View Code →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Skills & Tools Section -->
+  <section id="skills" class="section">
+    <h2 class="section-title">Skills & Tools</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <div class="skills-wrap">
+          <span class="skill-pill">HTML5</span>
+          <span class="skill-pill">CSS3</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">C / C++</span>
+          <span class="skill-pill">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Tools & Workflow</h3>
+        <div class="skills-wrap">
+          <span class="skill-pill">Git & GitHub</span>
+          <span class="skill-pill">VS Code</span>
+          <span class="skill-pill">Responsive Design</span>
+          <span class="skill-pill">SQL Basics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Education & Experience Section -->
+  <section id="experience" class="section">
+    <h2 class="section-title">Education & Experience</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-date">2025 – 2029</span>
+        <h3>Bachelor's of technology in CSE</h3>
+        <p class="timeline-org">IMSEC, Ghaziabad</p>
+        <p class="timeline-desc">
+          Learning Data Structures, Web Development, DBMS, and building practical coding projects.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-date">2026 – Present</span>
+        <h3>Hackathon Participant</h3>
+        <p class="timeline-org">FIIT ,IIT DELHI particiption & internal SIH qualifier</p>
+        <p class="timeline-desc">
+          Collaborating with classmates on weekend coding challenges and peer project reviews.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="timeline-date">2023 – 2025</span>
+        <h3>Class 12th (Senior Secondary)</h3>
+        <p class="timeline-org">S.B. COLLEGE ,ARA</p>
+        <p class="timeline-desc">
+          Completed schooling with Physics, Chemistry, Mathematics.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- Certificates & Achievements Section -->
+  <section id="certificates" class="section">
+    <h2 class="section-title">Certificates & Achievements</h2>
+
+    <div class="cert-grid">
+      <!-- 1. Resume PDF -->
+      <article class="cert-card">
+        <span class="cert-badge">Resume</span>
+        <h3>Updated Resume / CV</h3>
+        <p class="cert-meta">Latest Version • 2026</p>
+        <a href="resume.pdf" target="_blank" class="cert-link">Open Resume →</a>
+      </article>
+
+      <!-- 2. Hackathon PDF -->
+      <article class="cert-card">
+        <span class="cert-badge">Hackathon</span>
+        <h3>Hackathon Certificate</h3>
+        <p class="cert-meta">Vision 1.0 • 2026</p>
+        <a href="/home/lucky/Desktop/certificates/Vision 1.0 Winners Certificates(E5).pdf" target="_blank" class="cert-link">View PDF →</a>
+      </article>
+      <!-- 2. Hackathon PDF -->
+      <article class="cert-card">
+        <span class="cert-badge">Hackathon</span>
+        <h3>SIH</h3>
+        <p class="cert-meta"> Internal SIH• 2026</p>
+        <a href="/home/lucky/Desktop/certificates/SIH.jpeg" target="_blank" class="cert-link">View PDF →</a>
+      </article>
+      <!-- 3. Workshop / Course PDF -->
+      <article class="cert-card">
+        <span class="cert-badge">Workshop</span>
+        <h3>IBM</h3>
+        <p class="cert-meta">IBM• 2026</p>
+        <a href="/home/lucky/Desktop/certificates/IBM AI.pdf" target="_blank" class="cert-link">View PDF →</a>
+      </article>
+      <!-- 3. Workshop / Course PDF -->
+      <article class="cert-card">
+        <span class="cert-badge">Workshop</span>
+        <h3>NIPAM</h3>
+        <p class="cert-meta">NIPAM • 2026</p>
+        <a href="/home/lucky/Desktop/certificates/DOC-20260423-WA0008..pdf" target="_blank" class="cert-link">View PDF →</a>
+      </article>
+
+      <!-- 4. Extra Achievement PDF -->
+      <article class="cert-card">
+        <span class="cert-badge">Achievement</span>
+        <h3>Python</h3>
+        <p class="cert-meta">Infosys Springboard• 2026</p>
+        <a href="/home/lucky/Desktop/certificates/python5.pdf" target="_blank" class="cert-link">View PDF →</a>
+      </article>
+     <!-- 5. Extra aage add karne ke liye-->
+    <article class="cert-card">
+        <span class="cert-badge">SQL</span>              <!-- 1. Badge naam -->
+        <h3>SQL Basics Certificate</h3>                  <!-- 2. Certificate title -->
+        <p class="cert-meta">Platform • 2026</p>    <!-- 3. Organizer & year -->
+        <a href="sql-cert.pdf" target="_blank" class="cert-link">View PDF →</a> <!-- 4. File naam -->
+      </article>
+     
+    </div>
+  </section>
+  <!-- 6. Contact Section -->
+  <section id="contact" class="section">
+    <div class="contact-box">
+      <h2 class="section-title" style="margin-bottom: 10px;">Let's Connect</h2>
+      <p>
+        I'm actively looking for internships, collaborative projects, and learning
+        opportunities in Data Analytics, Machine Learning, and Software Development.
+        Feel free to reach out—I'd love to connect and discuss ideas.
+      </p>
+      <div class="actions" style="justify-content: center; margin-top: 22px;">
+        <a href="mailto:luckyims0001@gmail.com">luckyims0001@gmail.com</a>
+        <a href="https://github.com/" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/lucky-tiwari-884a1b3b1?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- 7. Footer -->
+  <footer>
+    <p>© 2026 Lucky Tiwari.Respect everyone's time.</p>
+    <a href="#home" class="back-to-top" aria-label="Back to top">↑ Back to Top</a>
+    <p class="footer-time">
+      Local Time (India): <span id="live-time">--:--:--</span>
+    </p>
+  </footer>
+<script>
+    const words = ["नमस्ते", "Hello", "Bonjour", "Hola", "Ciao","प्रणाम","कइसन बानी","जय राम जी की", "अंत अस्ति प्रारंभ","राम-राम जी"];
+    const greetingEl = document.getElementById("greeting");
+    const preloader = document.getElementById("preloader");
+    let index = 0;
+
+    const timer = setInterval(() => {
+      index++;
+      if (index < words.length) {
+        greetingEl.textContent = words[index];
+      } else {
+        clearInterval(timer);
+        setTimeout(() => {
+          preloader.classList.add("hide");
+        }, 350);
+      }
+    }, 220);
+   // Live India Time (IST)
+    function updateTime() {
+      const now = new Date().toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+      document.getElementById("live-time").textContent = now + " IST";
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+   // Dark / Light Mode Toggle (yaad bhi rakhega)
+    const themeBtn = document.getElementById("theme-toggle");
+
+    function applyTheme(isLight) {
+      document.body.classList.toggle("light-mode", isLight);
+      themeBtn.textContent = isLight ? "🌙 Dark" : "☀️ Light";
+    }
+
+    try {
+      applyTheme(localStorage.getItem("theme") === "light");
+    } catch (_) {}
+
+    themeBtn.addEventListener("click", () => {
+      const isLight = !document.body.classList.contains("light-mode");
+      applyTheme(isLight);
+      try {
+        localStorage.setItem("theme", isLight ? "light" : "dark");
+      } catch (_) {}
+    });
+  </script>
+
+</body>
+</html>
